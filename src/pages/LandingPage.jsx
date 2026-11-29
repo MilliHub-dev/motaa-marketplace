@@ -10,6 +10,7 @@ import { RxArrowRight } from 'react-icons/rx';
 import { TbSearch } from 'react-icons/tb';
 import faqs from '../data/faqs.json';
 import VinChecker from '../components/VinChecker';
+import AppStoreBadges from '../components/AppStoreBadges';
 import '../assets/Home.css';
 
 export const featureList = [
@@ -186,6 +187,14 @@ function Hero(){
             </Flex>
           ))}
         </SimpleGrid>
+
+        <Box mt={{ base: 7, md: 9 }}>
+          <Text fontSize="sm" fontWeight={700} letterSpacing="0.08em" textTransform="uppercase" mb={3}>
+            <Box as="span" display="inline-block" w="8px" h="8px" borderRadius="full" bg="green.400" mr={2} verticalAlign="middle" aria-hidden="true" />
+            Now available on iPhone and Android
+          </Text>
+          <AppStoreBadges />
+        </Box>
       </Container>
     </Box>
   )

@@ -21,6 +21,7 @@ import { Home3, Shop, Coin, User } from 'iconsax-react';
 import { NavLink, Link as RLink, useNavigate, useLocation } from 'react-router-dom';
 import { GlobalStore } from '../App';
 import VisitorNav from './VisitorNav';
+import AppStoreBadges from './AppStoreBadges';
 import { CustomerSearchBar } from '.';
 import { usePartsCartCount } from './parts';
 import { useChatUnread } from '../hooks/useChatUnread';
@@ -634,6 +635,8 @@ export const Footer = () => {
               Note: Transactions made on Motaa are between you and the respective service
               provider. Motaa does not have any liability to you in relation to your purchase.
             </Text>
+            <Text fontWeight="bold" mt={6} mb={3}>Get the Motaa app</Text>
+            <AppStoreBadges tone="light" justify="start" size="sm" />
           </Box>
 
           {sections.map((section) => (
