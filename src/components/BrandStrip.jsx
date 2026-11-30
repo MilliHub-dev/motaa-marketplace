@@ -34,7 +34,7 @@ function prefersReducedMotion() {
 function LogoTile({ brand, active, running, onActivate, compact }) {
   const color = brandColor(brand);
   return (
-    <Box as={Link} to={`/brands/${brand.slug}`} aria-label={`${brand.name}, sponsored brand`} onMouseEnter={onActivate} onFocus={onActivate}
+    <Box as={Link} to={brand.manufacturer ? `/manufacturers/${brand.manufacturer}` : `/brands/${brand.slug}`} aria-label={`${brand.name}, sponsored brand`} onMouseEnter={onActivate} onFocus={onActivate}
       position="relative" display="flex" alignItems="center" justifyContent="center" flexShrink={0} overflow="hidden"
       w={compact ? '84px' : '100%'} h={compact ? '46px' : '100%'} minH={0} px={compact ? 2.5 : 4} py={compact ? 1.5 : 3}
       bg="white" borderRadius={compact ? '12px' : '16px'} opacity={active ? 1 : 0.9}
@@ -95,7 +95,7 @@ export default function BrandStrip({ fallback = null, kind = 'cars', ...props })
 
       <Flex position="relative" h="100%" direction={{ base: 'column', md: 'row' }} gap={{ base: 3, md: 5 }} p={{ base: 3.5, md: 5 }}>
         {/* spotlight */}
-        <Flex as={Link} to={`/brands/${brand.slug}`} key={brand.slug} flex={{ md: '1 1 52%' }} minW={0} align="center" gap={{ base: 3, md: 4 }}
+        <Flex as={Link} to={brand.manufacturer ? `/manufacturers/${brand.manufacturer}` : `/brands/${brand.slug}`} key={brand.slug} flex={{ md: '1 1 52%' }} minW={0} align="center" gap={{ base: 3, md: 4 }}
           role="group" aria-label={`${brand.name}: ${brand.tagline || 'see the brand'}`} sx={{ animation: still ? undefined : `${rise} .45s ease` }}>
           <Flex flexShrink={0} w={{ base: '72px', md: '112px' }} h={{ base: '72px', md: '112px' }} bg="white" borderRadius={{ base: '16px', md: '22px' }}
             align="center" justify="center" p={{ base: 2.5, md: 4 }} boxShadow={`0 14px 34px ${shade(color, 0.3)}88`}

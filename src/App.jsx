@@ -97,6 +97,11 @@ const TransportForm = lazyPage(() => import('./pages/dashboard/transport/Transpo
 const PartsListing = lazyPage(() => import('./pages/marketplace/parts/PartsListing'));
 const PartDetail = lazyPage(() => import('./pages/marketplace/parts/PartDetail'));
 const PartsStorePage = lazyPage(() => import('./pages/marketplace/parts/PartsStore'));
+const ManufacturerPage = lazyPage(() => import('./pages/marketplace/parts/ManufacturerPage'));
+const BrandOverview = lazyPage(() => import('./pages/dashboard/manufacturer/BrandOverview'));
+const ManufacturerCatalogue = lazyPage(() => import('./pages/dashboard/manufacturer/Catalogue'));
+const AuthorisedSellers = lazyPage(() => import('./pages/dashboard/manufacturer/AuthorisedSellers'));
+const BrandPageEditor = lazyPage(() => import('./pages/dashboard/manufacturer/BrandPageEditor'));
 const PublicPreview = lazyPage(() => import('./components/PublicPreview'));
 const PartsCart = lazyPage(() => import('./pages/marketplace/parts/PartsCart'));
 const PartsCheckout = lazyPage(() => import('./pages/marketplace/parts/PartsCheckout'));
@@ -178,6 +183,10 @@ function partsShopRoutes(canSettings = true){
       <Route ErrorBoundary={ErrorBoundary} path='orders/:orderId' element={<PartsShopOrderDetail />} />
       <Route ErrorBoundary={ErrorBoundary} path='orders' element={<PartsShopOrders />} />
       <Route ErrorBoundary={ErrorBoundary} path='settings' element={canSettings ? <PartsShopSettings /> : <RoleRedirect message={SETTINGS_NOTICE} />} />
+      <Route ErrorBoundary={ErrorBoundary} path='brand' element={<BrandOverview />} />
+      <Route ErrorBoundary={ErrorBoundary} path='catalogue' element={<ManufacturerCatalogue />} />
+      <Route ErrorBoundary={ErrorBoundary} path='sellers' element={<AuthorisedSellers />} />
+      <Route ErrorBoundary={ErrorBoundary} path='brand-page' element={canSettings ? <BrandPageEditor /> : <RoleRedirect message={SETTINGS_NOTICE} />} />
       <Route ErrorBoundary={ErrorBoundary} path='' element={<PartsShopOverview />} />
       <Route ErrorBoundary={ErrorBoundary} path='*' element={<Navigate to='/parts-store' replace />} />
     </Route>
@@ -213,6 +222,7 @@ function publicPartsRoutes(){
     <Fragment>
       <Route ErrorBoundary={ErrorBoundary} path='/parts' element={<PartsListing />} />
       <Route ErrorBoundary={ErrorBoundary} path='/parts/stores/:storeId' element={<PartsStorePage />} />
+      <Route ErrorBoundary={ErrorBoundary} path='/manufacturers/:slug' element={<ManufacturerPage />} />
     </Fragment>
   );
 }
@@ -564,6 +574,7 @@ function App() {
                       <Route ErrorBoundary={ErrorBoundary} path='/dealership/:dealerId' element={<DealerProfile />} />
                       <Route ErrorBoundary={ErrorBoundary} path='/mechanics/:mechId' element={<MechanicDetailPage />} />
                       <Route ErrorBoundary={ErrorBoundary} path='/parts/stores/:storeId' element={<PartsStorePage />} />
+      <Route ErrorBoundary={ErrorBoundary} path='/manufacturers/:slug' element={<ManufacturerPage />} />
                     </Route>
                   )}
 

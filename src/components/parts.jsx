@@ -66,13 +66,21 @@ export function fitsLine(part) {
 export function PartCard({ part }) {
   const { commaInt } = useContext(GlobalStore);
   const fits = fitsLine(part);
+  const maker = part?.manufacturer; // an official spare part manufacturer's part: thin blue outline + badge
+  const authorised = (part?.authorised_by || [])[0];
   return (
-    <LinkBox as="article" borderWidth="1px" borderColor="gray.200" borderRadius="xl" overflow="hidden" bg="white"
-      display="flex" flexDirection="column" h="100%" _hover={{ boxShadow: 'md' }} transition="box-shadow .2s">
+    <LinkBox as="article" borderWidth={maker ? '1.5px' : '1px'} borderColor={maker ? 'primary' : 'gray.200'} borderRadius="xl" overflow="hidden" bg="white"
+      display="flex" flexDirection="column" h="100%" _hover={{ boxShadow: maker ? '0 8px 24px rgba(0,101,181,0.18)' : 'md' }} transition="box-shadow .2s">
       <Box position="relative">
         <PartPhoto src={part?.image} alt={part?.name || 'Part'} h={{ base: '150px', md: '180px' }} iconSize={10} objectFit="contain" />
         {!part?.in_stock && (
           <Badge position="absolute" top={2} left={2} colorScheme="red" borderRadius="full" px={2} textTransform="none">Out of stock</Badge>
+        )}
+        {maker && (
+          <HStack position="absolute" top={2} right={2} spacing={1} bg="primary" color="white" borderRadius="full" px={2} py={0.5} fontSize="11px" fontWeight={700}
+            title={`Sold by ${maker.name}, an official manufacturer on Motaa`}>
+            <Icon as={BadgeCheck} boxSize={3.5} aria-hidden="true" /><Text as="span">Official manufacturer</Text>
+          </HStack>
         )}
       </Box>
       <Stack spacing={1} p={3} flex={1}>
@@ -87,10 +95,13 @@ export function PartCard({ part }) {
         <Text className="bold" color="secondary" fontSize="lg">₦{commaInt(part?.price)}</Text>
         {fits && <Text fontSize="sm" color="gray.600" noOfLines={2}>{fits}</Text>}
         {part?.store?.name && (
-          <HStack spacing={1} fontSize="sm" color="gray.600" mt="auto" pt={1}>
-            <Icon as={Store} boxSize={3.5} aria-hidden="true" />
-            <Text noOfLines={1}>{part.store.name}{part.store.state ? ` · ${part.store.state}` : ''}</Text>
-          </HStack>
+          <Box mt="auto" pt={1}>
+            <HStack spacing={1} fontSize="sm" color={maker ? 'primary' : 'gray.600'} fontWeight={maker ? 600 : 400}>
+              <Icon as={maker ? BadgeCheck : Store} boxSize={3.5} aria-hidden="true" />
+              <Text noOfLines={1}>{maker?.name || part.store.name}{part.store.state ? ` · ${part.store.state}` : ''}</Text>
+            </HStack>
+            {!maker && authorised && <Text fontSize="xs" color="primary" fontWeight={600} noOfLines={1}>Authorised {authorised} seller</Text>}
+          </Box>
         )}
       </Stack>
     </LinkBox>

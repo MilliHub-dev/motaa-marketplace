@@ -51,8 +51,9 @@ function PartsDealerDashboardLayout({ hideSidebar }) {
 
   return (
     <PartsShopContext.Provider value={value}>
-      <BusinessShell kind="parts" counts={shop?.stats}
-        business={{ name: store?.name || shop?.business?.business_name, logo: store?.logo || shop?.business?.logo, publicUrl: store?.uuid ? `/parts/stores/${store.uuid}` : null }}>
+      <BusinessShell kind={shop?.manufacturer ? 'manufacturer' : 'parts'} counts={shop?.stats}
+        business={{ name: shop?.manufacturer?.name || store?.name || shop?.business?.business_name, logo: store?.logo || shop?.business?.logo,
+          publicUrl: shop?.manufacturer ? `/manufacturers/${shop.manufacturer.slug}` : store?.uuid ? `/parts/stores/${store.uuid}` : null }}>
         <Box maxW="1480px" mx="auto">{content}</Box>
       </BusinessShell>
     </PartsShopContext.Provider>

@@ -9,7 +9,7 @@ import {
   InputLeftElement, Menu, MenuButton, MenuDivider, MenuItem, MenuList, Stack, Text,
 } from '@chakra-ui/react';
 import {
-  BarChart3, Bell, Boxes, CalendarCheck, Car, ChevronDown, HelpCircle, Images, LayoutGrid, LogOut, Megaphone, Menu as MenuIcon, Package, Receipt, Search,
+  BarChart3, Bell, BookOpen, Boxes, CalendarCheck, Car, Gauge, Palette, ShieldCheck, ChevronDown, HelpCircle, Images, LayoutGrid, LogOut, Megaphone, Menu as MenuIcon, Package, Receipt, Search,
   Settings, Store, Truck, User, Users, Wrench,
 } from 'lucide-react';
 import { GlobalStore } from '../../App';
@@ -67,11 +67,27 @@ export const PARTS_GROUPS = [
   ] },
 ];
 
+export const MANUFACTURER_GROUPS = [
+  { title: 'Brand', links: [
+    { icon: Gauge, label: 'Brand overview', path: '/parts-store/brand' },
+    { icon: BookOpen, label: 'Catalogue', path: '/parts-store/catalogue' },
+    { icon: ShieldCheck, label: 'Authorised sellers', path: '/parts-store/sellers' },
+    { icon: Palette, label: 'Brand page', path: '/parts-store/brand-page', settings: true },
+  ] },
+  { title: 'Shop', links: [
+    { icon: LayoutGrid, label: 'Shop overview', path: '/parts-store', end: true },
+    { icon: Boxes, label: 'Parts', path: '/parts-store/parts' },
+    { icon: Receipt, label: 'Orders', path: '/parts-store/orders', badge: 'new_orders' },
+  ] },
+  PARTS_GROUPS[1],
+];
+
 /** What each kind of business sees in the frame. */
 export const SHELLS = {
   dealer: { groups: DEALER_GROUPS, label: 'Dealer dashboard', home: '/dashboard', search: { path: '/inventory', placeholder: 'Search your cars…' } },
   mechanic: { groups: MECHANIC_GROUPS, label: 'Mechanic dashboard', home: '/dashboard', search: { path: '/bookings', placeholder: 'Search bookings…' } },
   parts: { groups: PARTS_GROUPS, label: 'Parts shop', home: '/parts-store', search: { path: '/parts-store/parts', placeholder: 'Search your parts…' } },
+  manufacturer: { groups: MANUFACTURER_GROUPS, label: 'Manufacturer dashboard', home: '/parts-store/brand', search: { path: '/parts-store/parts', placeholder: 'Search your parts…' } },
 };
 
 /** A link is current when the path matches (and its ?kind=, for the two transport links). */

@@ -1,7 +1,7 @@
 // /parts/stores/:storeId — a seller's parts shop and everything it has on sale.
 import EvBadge from '../../../components/EvBadge';
 import { useContext, useEffect } from 'react';
-import { Link as RLink, useLocation, useParams } from 'react-router-dom';
+import { Link as RLink, Navigate, useLocation, useParams } from 'react-router-dom';
 import { Avatar, Box, Button, Container, Flex, Heading, HStack, Skeleton, Stack, Text, useDisclosure } from '@chakra-ui/react';
 import { MessageCircle, Package } from 'lucide-react';
 import { GlobalStore } from '../../../App';
@@ -47,6 +47,9 @@ export default function PartsStore() {
   );
 
   useEffect(() => { document.title = store?.name ? `${store.name} | Motaa spare parts` : 'Spare parts | Motaa'; }, [store?.name]);
+
+  // an official manufacturer has a brand page instead of a shop page
+  if (store?.manufacturer?.slug) return <Navigate to={`/manufacturers/${store.manufacturer.slug}`} replace />;
 
   if (storeQuery.loading && !storeQuery.data) {
     return (
