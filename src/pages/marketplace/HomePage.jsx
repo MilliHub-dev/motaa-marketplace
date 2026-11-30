@@ -154,6 +154,11 @@ export default function MainPage() {
                 <Button as={Link} to='/mechanics' colorScheme="blue" variant="outline" borderColor="primary" borderWidth={2} size="lg">
                   Find a Mechanic
                 </Button>
+                <Box as={Link} to='/car-requests' display="block" p={4} borderRadius="lg" bg="yellow.50" borderWidth="1px" borderColor="yellow.200"
+                 _hover={{ borderColor: 'yellow.400' }}>
+                  <Text fontWeight="700" color="secondary">Can’t find the car you want?</Text>
+                  <Text fontSize="sm" color="gray.700">Post a request and dealers who have it will send you offers. →</Text>
+                </Box>
               </VStack>
             </Box>
 

@@ -16,7 +16,7 @@ import { GrUserWorker } from 'react-icons/gr';
 import { FiBell } from 'react-icons/fi';
 import { MdOutlineAccountCircle } from 'react-icons/md';
 import { LuChartLine } from 'react-icons/lu';
-import { HelpCircle, Settings, ArrowLeft, ArrowRight, Package, Receipt, ShoppingBasket, Truck, Users, Images, Truck as TowTruck } from 'lucide-react';
+import { HelpCircle, Settings, ArrowLeft, ArrowRight, Package, Receipt, ShoppingBasket, Truck, Users, Images, Truck as TowTruck, Megaphone as CarRequestIcon } from 'lucide-react';
 import { Home3, Shop, Coin, User } from 'iconsax-react';
 import { NavLink, Link as RLink, useNavigate, useLocation } from 'react-router-dom';
 import { GlobalStore } from '../App';
@@ -56,6 +56,7 @@ const CUSTOMER_NAV = [
   { label: 'Spare Parts', to: '/parts' },
   { label: 'Towing', to: '/towing' },
   { label: 'Car Haulers', to: '/car-haulers' },
+  { label: 'Request a Car', to: '/car-requests' },
 ];
 
 
@@ -358,6 +359,7 @@ const DEALER_LINKS = [
   { icon: Home3, label: 'Dashboard', path: '/dashboard' },
   { icon: Coin, label: 'Orders', path: '/orders' },
   { icon: Shop, label: 'Inventory', path: '/inventory' },
+  { icon: CarRequestIcon, label: 'Car requests', path: '/car-requests' },
   { icon: Package, label: 'Parts shop', path: '/parts-store' },
   { icon: Truck, label: 'Car haulers', path: '/transport?kind=hauler' },
   { icon: TowTruck, label: 'Towing vans', path: '/transport?kind=towing' },

@@ -61,6 +61,9 @@ const CheckoutPage = lazyPage(() => import('./pages/marketplace/checkout/Checkou
 const CheckoutWithInspection = lazyPage(() => import('./pages/marketplace/checkout/CheckoutInspection'));
 const DocumentSigningPage = lazyPage(() => import('./pages/marketplace/checkout/DocumentSigningPage'));
 const NotificationsPage = lazyPage(() => import('./pages/marketplace/Notifications'));
+const MyCarRequests = lazyPage(() => import('./pages/carrequests/MyRequests'));
+const CarRequestDetail = lazyPage(() => import('./pages/carrequests/RequestDetail'));
+const DealerCarRequests = lazyPage(() => import('./pages/carrequests/DealerRequests'));
 
 // Mechanic Dashboard
 const MechanicDashboardLayout = lazyPage(() => import('./pages/dashboard/mechanic/Layout'));
@@ -464,6 +467,7 @@ function App() {
                       </Route>
                       {partsShopRoutes(canSettings)}
                       {businessTransportRoutes()}
+                      <Route ErrorBoundary={ErrorBoundary} path='/car-requests' element={<DealerCarRequests />} />
                       <Route ErrorBoundary={ErrorBoundary} path='/analytics' element={<AnalyticsDashboard />} />
                       <Route ErrorBoundary={ErrorBoundary} path='/settings' element={canSettings ? <DealershipSettings /> : <RoleRedirect message={SETTINGS_NOTICE} />} />
                       <Route ErrorBoundary={ErrorBoundary} path='/team' element={teamPage} />
@@ -538,6 +542,8 @@ function App() {
                         
                         <Route ErrorBoundary={ErrorBoundary} path='/search/cars/' element={<CarSearchPage />} />
                         <Route ErrorBoundary={ErrorBoundary} path='/search/mechanics/' element={<MechanicSearchPage />} />
+                        <Route ErrorBoundary={ErrorBoundary} path='/car-requests' element={<MyCarRequests />} />
+                        <Route ErrorBoundary={ErrorBoundary} path='/car-requests/:requestId' element={<CarRequestDetail />} />
                         <Route ErrorBoundary={ErrorBoundary} path='/notifications' element={<NotificationsPage />} />
                         <Route ErrorBoundary={ErrorBoundary} path='/support' element={<SupportPage />} />
                         <Route ErrorBoundary={ErrorBoundary} path='/about' element={<AboutPage />} />

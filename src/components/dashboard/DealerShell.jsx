@@ -9,7 +9,7 @@ import {
   InputLeftElement, Menu, MenuButton, MenuDivider, MenuItem, MenuList, Stack, Text,
 } from '@chakra-ui/react';
 import {
-  BarChart3, Bell, Boxes, CalendarCheck, Car, ChevronDown, HelpCircle, Images, LayoutGrid, LogOut, Menu as MenuIcon, Package, Receipt, Search,
+  BarChart3, Bell, Boxes, CalendarCheck, Car, ChevronDown, HelpCircle, Images, LayoutGrid, LogOut, Megaphone, Menu as MenuIcon, Package, Receipt, Search,
   Settings, Store, Truck, User, Users, Wrench,
 } from 'lucide-react';
 import { GlobalStore } from '../../App';
@@ -22,6 +22,7 @@ export const DEALER_GROUPS = [
     { icon: LayoutGrid, label: 'Overview', path: '/dashboard' },
     { icon: Car, label: 'Inventory', path: '/inventory' },
     { icon: Receipt, label: 'Orders', path: '/orders', badge: 'pending_orders' },
+    { icon: Megaphone, label: 'Car requests', path: '/car-requests' },
     { icon: BarChart3, label: 'Analytics', path: '/analytics' },
   ] },
   { title: 'More services', links: [
