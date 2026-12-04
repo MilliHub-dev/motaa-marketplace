@@ -3,6 +3,7 @@
 // looked at again, and straight after a conversation is read.
 import { useContext, useEffect, useState } from 'react';
 import { GlobalStore } from '../App';
+import { countIncreased, playNotifySound } from '../utils/notifySound';
 
 const CHAT_EVENT = 'motaa:chat-changed';
 export const CHAT_REFRESH_MS = 30000;
@@ -36,9 +37,16 @@ export function useChatUnread() {
   useEffect(() => {
     if (!token) { setCount(0); return undefined; }
     let active = true;
+    let known = null; // the last count this tab saw: a rise means a new message → the Motaa sound
     const load = () => {
       if (document.visibilityState !== 'visible') return;
-      api.get('/chat/unread/').then((body) => { if (active) setCount(Number(body?.data?.count) || 0); }).catch(() => {});
+      api.get('/chat/unread/').then((body) => {
+        if (!active) return;
+        const next = Number(body?.data?.count) || 0;
+        if (countIncreased(known, next)) playNotifySound();
+        known = next;
+        setCount(next);
+      }).catch(() => {});
     };
     load();
     const timer = window.setInterval(load, CHAT_REFRESH_MS);

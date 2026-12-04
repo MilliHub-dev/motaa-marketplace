@@ -23,16 +23,28 @@ function readPush(event) {
   }
 }
 
+// Browsers don't let a site pick the sound of a system notification. When the site is open on screen, the page plays
+// the Motaa sound instead (src/utils/notifySound.js) and the notification is shown silently, so it isn't heard twice.
+// When the site is closed or hidden, the device's own notification sound plays.
 self.addEventListener('push', (event) => {
   const push = readPush(event);
-  event.waitUntil(self.registration.showNotification(push.title, {
-    body: push.body,
-    icon: '/logo192.png',
-    badge: '/logo192.png',
-    tag: push.tag || undefined,
-    renotify: Boolean(push.tag), // a newer message in the same chat replaces the last one and still alerts
-    data: { url: push.url },
-  }));
+  event.waitUntil((async () => {
+    let visible = [];
+    try {
+      const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      visible = windows.filter((client) => client.visibilityState === 'visible');
+    } catch (error) { /* can't tell: let the device play its sound */ }
+    visible.forEach((client) => client.postMessage({ type: 'motaa:push-sound' }));
+    await self.registration.showNotification(push.title, {
+      body: push.body,
+      icon: '/logo192.png',
+      badge: '/logo192.png',
+      tag: push.tag || undefined,
+      renotify: Boolean(push.tag), // a newer message in the same chat replaces the last one and still alerts
+      silent: visible.length > 0,
+      data: { url: push.url },
+    });
+  })());
 });
 
 self.addEventListener('notificationclick', (event) => {

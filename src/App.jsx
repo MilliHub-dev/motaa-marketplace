@@ -16,6 +16,7 @@ import { WalletPinProvider } from './components/walletPin';
 import { InstalledPushPrompt } from './components/WebPush';
 import { forget as forgetPushDevice, sync as syncPushDevice } from './utils/webPush';
 import { VisitPing } from './hooks/useVisitPing';
+import { NotificationSound } from './hooks/useNotificationSound';
 import { canChangeSettings, canUseWallet, isOwner } from './utils/team';
 
 
@@ -460,6 +461,7 @@ function App() {
       <Router ErrorBoundary={ErrorBoundary}>
         <GlobalStore.Provider value={context}>
           <VisitPing />
+          <NotificationSound />
           <AssistantLauncher />
           <WalletPinProvider>
            <Suspense fallback={<LoadingState minH="70vh" label="Loading…" />}>

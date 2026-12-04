@@ -28,6 +28,7 @@ import { ListingChatCard, ServiceChatCard } from '../../../components/chat';
 import { OfferCard, useOfferCheckout } from '../../../components/offers';
 import { ChatInvoiceButton, TransportJobCard } from '../../../components/transport';
 import { asList } from '../../../utils';
+import { playNotifySound } from '../../../utils/notifySound';
 import { profilePicture } from '../../../utils';
 import { assignmentActions, assignmentLabel } from '../../../utils/team';
 import { latestOfferSteps } from '../../../utils/offers';
@@ -266,9 +267,11 @@ function ChatRoom() {
   // buttons for the person looking at it. Show the step, then load the room so the buttons and states are theirs.
   const messagesRef = useRef(messages);
   messagesRef.current = messages;
+  const isMineRef = useRef(null); // set below, once the other person is known
   const onLiveMessage = useCallback((msg) => {
-    if (!msg?.offer && !msg?.transport_job) { addMessage(msg); return; }
     const known = messagesRef.current.some((item) => messageKey(item) === messageKey(msg));
+    if (!known && isMineRef.current && !isMineRef.current(msg)) playNotifySound(); // a new message from them
+    if (!msg?.offer && !msg?.transport_job) { addMessage(msg); return; }
     if (known) onRoomActivityRef.current?.(room, msg);
     else addMessage(msg);
     query.reload();
@@ -371,6 +374,7 @@ function ChatRoom() {
     if (msg?.sender_uuid && recipient?.uuid) return msg.sender_uuid !== recipient.uuid;
     return Boolean(authUser?.email) && String(msg?.sender || '').toLowerCase() === authUser.email.toLowerCase();
   }, [recipient?.uuid, authUser?.email]);
+  isMineRef.current = isMine;
 
   // keep the newest message in view
   useLayoutEffect(() => {
