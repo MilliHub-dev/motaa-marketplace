@@ -1040,16 +1040,6 @@ export function TimePicker({ value, onChange, format = "12h", showSeconds = fals
 
 
 /** Grey box shown when a listing has no photo (or the photo fails to load). */
-// A car photo that is never cut off: the whole photo is shown (a tall phone photo too), and a blurred, enlarged copy
-// of it fills the rest of the box, so cards and galleries keep one size without cropping the car.
-export const FitPhoto = ({ src, alt, h, loading, fallback, borderRadius, ...props }) => (
-    <Box position="relative" w="100%" h={h} overflow="hidden" bg="gray.100" borderRadius={borderRadius} {...props}>
-        <Box as="img" src={src} alt="" aria-hidden="true" loading={loading} position="absolute" inset={0} w="100%" h="100%"
-          objectFit="cover" filter="blur(20px)" transform="scale(1.2)" opacity={0.9} />
-        <Image src={src} alt={alt} loading={loading} position="relative" w="100%" h="100%" objectFit="contain" fallback={fallback} />
-    </Box>
-)
-
 export const NoPhoto = ({ label = 'No photo available', ...props }) => (
   <Flex w="100%" h="100%" bg="gray.100" color="gray.500" direction="column" align="center" justify="center" gap={2} {...props}>
     <Icon as={CarFront} boxSize={10} aria-hidden="true" />
@@ -1096,10 +1086,12 @@ export const ListingItemCard = ({ listing, linkSearch = '', ...props }) => {
             <Card shadow={'lg'} p={0} w={'100%'} h="100%" rounded={'10px'} overflow="hidden">
                 <CardHeader p={0} position="relative">
                     <Link to={href} aria-label={`View ${title}`}>
-                        {!image ? <NoPhoto h="200px" /> : <FitPhoto
+                        {!image ? <NoPhoto h="200px" /> : <Image
                           src={image?.url}
                           alt={image ? `Photo ${index + 1} of ${title}` : ''}
+                          w="100%"
                           h="200px"
+                          objectFit="cover"
                           loading="lazy"
                           fallback={<NoPhoto h="200px" />}
                         />}
@@ -1469,11 +1461,13 @@ export function ImageCarousel({ images, alt = 'Vehicle', height = { base: '260px
     <Box>
         <Box position="relative" mb={4} {...swipe}>
             <Box as="button" type="button" display="block" w="100%" onClick={onOpen} aria-label={`Enlarge photo ${current + 1} of ${total}`} cursor="zoom-in">
-              <FitPhoto
+              <Image
                 src={photos[current].url}
                 alt={photoAlt(current)}
                 loading={lazy ? 'lazy' : undefined}
+                w="100%"
                 h={height}
+                objectFit="cover"
                 borderRadius="10px"
                 fallback={<NoPhoto h={height} borderRadius="10px" label="Photo unavailable" />}
               />

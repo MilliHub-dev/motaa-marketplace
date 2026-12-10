@@ -3,12 +3,11 @@
 // this browser tab only.
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Link as RLink, useLocation, useNavigate } from 'react-router-dom';
-import { Avatar, Box, Button, Flex, Grid, HStack, IconButton, Portal, Text, Textarea, Tooltip } from '@chakra-ui/react';
+import { Avatar, Box, Button, Flex, Grid, HStack, IconButton, Image, Portal, Text, Textarea, Tooltip } from '@chakra-ui/react';
 import { keyframes } from '@emotion/react';
 import { ArrowUp, Car, GraduationCap, Info, Package, RotateCcw, Search, Sparkles, Truck, Wrench, X } from 'lucide-react';
 import { GlobalStore } from '../../App';
 import Markdown from './Markdown';
-import { FitPhoto } from '../index';
 
 const STORE_KEY = 'motaa-ai-chat';
 const BUSINESS = ['dealer', 'mechanic', 'parts_dealer'];
@@ -48,7 +47,7 @@ function ResultCard({ card, linkable, onOpen }) {
       boxShadow="0 2px 10px rgba(16,24,40,0.05)" transition="transform .15s, box-shadow .15s"
       _hover={linkable ? { transform: 'translateY(-2px)', boxShadow: '0 10px 24px rgba(16,24,40,0.10)' } : undefined}>
       <Box h="112px" bg="#EEF3F9" position="relative">
-        {card.image ? <FitPhoto src={card.image} alt="" h="100%" loading="lazy" />
+        {card.image ? <Image src={card.image} alt="" w="100%" h="100%" objectFit="cover" loading="lazy" />
           : <Flex h="100%" align="center" justify="center" color="#9CB3CF"><Icon size={30} /></Flex>}
         <Box position="absolute" top={2} left={2} px={2} py={0.5} borderRadius="full" bg="rgba(11,18,32,0.75)" color="white" fontSize="10px" fontWeight="700">
           {CARD_LABELS[card.kind] || 'Motaa'}
