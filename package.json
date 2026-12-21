@@ -39,9 +39,9 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "dev": "node initiate && vite",
-    "start": "node initiate && vite --host",
-    "build": "node initiate && vite build"
+    "dev": "vite",
+    "start": "vite --host",
+    "build": "vite build"
   },
   "browserslist": {
     "production": [
